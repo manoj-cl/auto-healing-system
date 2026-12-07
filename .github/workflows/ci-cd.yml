@@ -13,15 +13,15 @@ jobs:
     steps: 
       # 1. Download repository code into the GitHub runner
       - name: Checkout repository
-        uses: actions/checkout@v4   # A standard GitHub Actions action that clones your repository into the workflow runner's working directory, allowing subsequent steps to access and work with your code files.
+        uses: actions/checkout@v7   # A standard GitHub Actions action that clones your repository into the workflow runner's working directory, allowing subsequent steps to access and work with your code files.
       
       # 2. Enable Docker Buildx for image building
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@v4
 
       # 3. Authenticate with Docker Hub
       - name: Login to DockerHub
-        uses: docker/login-action@v3
+        uses: docker/login-action@v4
         with: 
           username: ${{ secrets.DOCKER_USERNAME }}    # ${{ }} -> this is GitHub Actions expression syntax
           password: ${{ secrets.DOCKER_TOKEN }}
@@ -36,7 +36,7 @@ jobs:
 
       # 4. Build and publish the Docker image
       - name: Build and Push Docker image
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with: 
           context: .
           platforms: linux/amd64
