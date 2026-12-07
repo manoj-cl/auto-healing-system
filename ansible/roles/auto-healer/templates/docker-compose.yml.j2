@@ -11,7 +11,7 @@ services:
     container_name: "{{ container_name }}"     # Use a custom name for the container 
 
     environment:
-      APP_VERSION: latest 
+      APP_VERSION: "{{ app_version }}"         # Pass the application version as an environment variable 
 
     volumes:
       - ./logs:/app/logs

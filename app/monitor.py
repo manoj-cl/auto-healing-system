@@ -8,7 +8,7 @@ import os
 
 logger = setup_logger()
 
-VERSION = os.getenv("APP_VERSION", "development")
+VERSION = os.getenv("APP_VERSION", "development") # Get the application version from the environment variable, defaulting to "development" if not set
 logger.info(f"Running Auto-healer version: {VERSION}")
 
 with open("config.yaml") as f:

@@ -2,6 +2,12 @@
 
 set -e  # Exit immediately if any command exits with a non-zero status (stops script on errors)
 
+# Select application version (default: latest)
+APP_VERSION="${1:-latest}"          # Use the first argument as the application version, defaulting to "latest" if not provided
+DOCKER_IMAGE="dockermjrr/auto-healer:${APP_VERSION}"
+
+echo "Deploying Auto-Healer version: ${APP_VERSION}"
+
 echo "========================================"
 echo "Provisioning infrastructure with Terraform..."
 echo "========================================"
@@ -35,7 +41,9 @@ cd ../ansible
 
 echo ""
 echo "Deploying application using Ansible..."
-ansible-playbook playbook.yml
+ansible-playbook playbook.yml \
+    -e "app_version=${APP_VERSION}" \
+    -e "docker_image=${DOCKER_IMAGE}"
 
 echo ""
 echo "========================================"
